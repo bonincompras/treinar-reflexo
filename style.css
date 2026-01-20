@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  text-align: center;
+  padding: 30px;
+}
+
+#bola {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: red;
+  margin: 40px auto;
+  cursor: pointer;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#tempos {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* Destaque do melhor tempo da rodada */
+.melhor-rodada {
+  color: green;
+  font-weight: bold;
+}
+
+#historico {
+  list-style: none;
+  padding: 0;
+}
+
+#historico li {
+  background: #fff;
+  margin: 5px auto;
+  padding: 8px;
+  width: 300px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
