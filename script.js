@@ -47,11 +47,17 @@ function salvarResultado(media) {
 
 function mostrarHistorico() {
   const historico = getHistorico();
+
+  // Ordena por melhor média (menor valor)
+  const top3 = [...historico]
+    .sort((a, b) => a.media - b.media)
+    .slice(0, 3);
+
   historicoEl.innerHTML = "";
 
-  historico.forEach((item, index) => {
+  top3.forEach((item, index) => {
     const li = document.createElement("li");
-    li.innerText = `${index + 1} - ${item.media} ms (${item.data})`;
+    li.innerText = `#${index + 1} - ${item.media} ms (${item.data})`;
     historicoEl.appendChild(li);
   });
 }
@@ -72,9 +78,7 @@ function atualizarGrafico() {
   const labels = historico.map((_, i) => `Teste ${i + 1}`);
   const dados = historico.map(h => h.media);
 
-  if (grafico) {
-    grafico.destroy();
-  }
+  if (grafico) grafico.destroy();
 
   grafico = new Chart(ctx, {
     type: "line",
@@ -91,9 +95,7 @@ function atualizarGrafico() {
     options: {
       responsive: true,
       scales: {
-        y: {
-          beginAtZero: false
-        }
+        y: { beginAtZero: false }
       }
     }
   });
